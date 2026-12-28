@@ -127,9 +127,14 @@
   const PANEL_CSS = `
     .side-panel { padding: 12px; }
     @media (min-width: 769px) {
-      .map-layout { display: flex; }
-      .map-layout > .map { flex: 1; min-width: 0; }
-      .side-panel { width: 300px; box-sizing: border-box; }
+      /* 패널 높이를 항상 지도 높이에 맞추고, 넘치는 교통정보는 안에서 스크롤한다. */
+      .map-layout { position: relative; padding-right: 300px; }
+      .side-panel {
+        position: absolute; top: 0; right: 0; bottom: 0;
+        display: flex; flex-direction: column;
+        width: 300px; box-sizing: border-box;
+      }
+      #facility { flex: 1; min-height: 0; overflow-y: auto; }
     }
   `;
 
@@ -177,6 +182,14 @@
     }).format(sunrise);
   }
 
+  // js/transport.js가 만든 주차장·대중교통 정보를 날씨 아래(#facility)에 표시한다.
+  function showTransport(spot) {
+    const facility = document.getElementById("facility");
+    if (!facility || typeof createTransportPopup !== "function") return;
+    const content = createTransportPopup(spot.name); // 정보가 없는 명소는 null
+    facility.replaceChildren(...(content ? [content] : []));
+  }
+
   // map.js를 고치지 않도록, 앞으로 만들어질 모든 Leaflet 마커에 클릭 동작을 추가한다.
   // js/spots.js의 명소와 위치가 같은 마커만 날씨를 표시한다.
   function connectMarkers() {
@@ -185,7 +198,9 @@
       this.on("click", () => {
         const { lat, lng } = this.getLatLng();
         const spot = SUNRISE_SPOTS.find((s) => s.lat === lat && s.lng === lng);
-        if (spot) showWeather({ ...spot, sunrise: getSunrise(spot) });
+        if (!spot) return;
+        showWeather({ ...spot, sunrise: getSunrise(spot) });
+        showTransport(spot);
       });
     });
   }
