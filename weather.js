@@ -95,10 +95,11 @@
       const list = element("dl", "", "weather-list");
       for (const { key, label, unit } of ITEMS) {
         const value = hourly[key][index];
-        list.append(
-          element("dt", label),
-          element("dd", value == null ? "정보 없음" : value + " " + unit)
-        );
+        const item = element("div", "", "weather-item");
+        const data = element("dd", value == null ? "정보 없음" : value + " ");
+        if (value != null) data.append(element("span", unit, "weather-unit"));
+        item.append(element("dt", label), data);
+        list.append(item);
       }
 
       const caption = `일출 ${spot.sunrise} · 1월 1일 ${time.slice(11)} 예보`;
@@ -121,6 +122,8 @@
     if (!currentRequest) showWeather(DEFAULT_SPOT);
   }
 
+  // 패널 배치만 여기에 둔다. 지도 크기가 정해진 뒤 Leaflet이 시작되어야 하므로 즉시 적용해야 한다.
+  // 색, 글자 등 날씨 디자인은 css/weather.css에 있다.
   const PANEL_CSS = `
     .side-panel { padding: 12px; }
     @media (min-width: 769px) {
@@ -129,6 +132,14 @@
       .side-panel { width: 300px; box-sizing: border-box; }
     }
   `;
+
+  // weather.js와 같은 위치의 css/weather.css를 불러온다.
+  function loadStyles() {
+    const link = element("link");
+    link.rel = "stylesheet";
+    link.href = new URL("css/weather.css", document.currentScript.src).href;
+    document.head.append(link);
+  }
 
   // 지도(#map) 옆에 날씨와 편의시설 자리를 만든다. 768px 이하에서는 지도 아래에 놓인다.
   function createPanel() {
@@ -180,6 +191,7 @@
   }
 
   window.showWeather = showWeather;
+  loadStyles();
   createPanel();
   connectMarkers();
 
