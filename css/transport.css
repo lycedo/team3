@@ -1,0 +1,66 @@
+
+/* ========================================
+   교통정보 팝업 디자인
+   담당: 임다경
+======================================== */
+
+/* 교통정보 전체 */
+.transport-popup {
+  width: 280px;
+  max-width: 100%;
+  font-family: "Malgun Gothic", sans-serif;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* 주차장 및 대중교통 제목 */
+.transport-popup h4 {
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e1d8;
+  font-size: 15px;
+  color: #444444;
+}
+
+/* 첫 번째 제목 위 여백 제거 */
+.transport-popup h4:first-child {
+  margin-top: 12px;
+}
+
+/* 교통정보 카드 */
+.transport-card {
+  padding: 12px;
+  margin-bottom: 9px;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  background: #faf9f6;
+}
+
+/* 주차장 및 정류장 이름 */
+.transport-card strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #333333;
+}
+
+/* 상세 정보 */
+.transport-card p {
+  margin: 4px 0 0;
+  color: #666666;
+  font-size: 12px;
+}
+
+/* 임시 데이터 안내 */
+.sample-notice {
+  margin-top: 12px;
+  color: #999999;
+  font-size: 11px;
+}
+
+/* 작은 화면 대응 */
+@media (max-width: 480px) {
+  .transport-popup {
+    width: 240px;
+  }
+}
