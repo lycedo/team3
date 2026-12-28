@@ -1,4 +1,5 @@
-// 날씨 패널: 마커를 클릭하면 map.js에서 showWeather(spot)를 호출한다.
+// 날씨 패널: 지도 옆에 패널을 만들고, 명소 마커를 클릭하면 showWeather(spot)를 호출한다.
+// index.html에서 Leaflet보다 뒤, js/map.js보다 앞에 불러와야 한다.
 // spot 형식: { name, lat, lng, sunrise: "07:31" }
 // 다른 파일과 변수 이름이 겹치지 않도록 함수로 감싸고 showWeather만 전역으로 공개한다.
 (function () {
@@ -120,7 +121,67 @@
     if (!currentRequest) showWeather(DEFAULT_SPOT);
   }
 
+  const PANEL_CSS = `
+    .side-panel { padding: 12px; }
+    @media (min-width: 769px) {
+      .map-layout { display: flex; }
+      .map-layout > .map { flex: 1; min-width: 0; }
+      .side-panel { width: 300px; box-sizing: border-box; }
+    }
+  `;
+
+  // 지도(#map) 옆에 날씨와 편의시설 자리를 만든다. 768px 이하에서는 지도 아래에 놓인다.
+  function createPanel() {
+    const mapElement = document.getElementById("map");
+    if (!mapElement || document.getElementById("weather")) return;
+
+    document.head.append(element("style", PANEL_CSS));
+
+    const weather = element("section");
+    weather.id = "weather";
+    const panel = element("aside", "", "side-panel");
+    panel.append(weather);
+
+    // 편의시설 담당이 쓸 자리. 이미 있으면 그대로 둔다.
+    if (!document.getElementById("facility")) {
+      const facility = element("section");
+      facility.id = "facility";
+      panel.append(facility);
+    }
+
+    const layout = element("div", "", "map-layout");
+    mapElement.before(layout);
+    layout.append(mapElement, panel);
+  }
+
+  // 명소 데이터에 sunrise가 없으면 map.js의 팝업과 같은 방식으로 계산한다.
+  function getSunrise(spot) {
+    if (spot.sunrise) return spot.sunrise;
+    const { sunrise } = SunCalc.getTimes(new Date(DATE + "T12:00:00+09:00"), spot.lat, spot.lng);
+    return new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).format(sunrise);
+  }
+
+  // map.js를 고치지 않도록, 앞으로 만들어질 모든 Leaflet 마커에 클릭 동작을 추가한다.
+  // js/spots.js의 명소와 위치가 같은 마커만 날씨를 표시한다.
+  function connectMarkers() {
+    if (!window.L) return;
+    L.Marker.addInitHook(function () {
+      this.on("click", () => {
+        const { lat, lng } = this.getLatLng();
+        const spot = SUNRISE_SPOTS.find((s) => s.lat === lat && s.lng === lng);
+        if (spot) showWeather({ ...spot, sunrise: getSunrise(spot) });
+      });
+    });
+  }
+
   window.showWeather = showWeather;
+  createPanel();
+  connectMarkers();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", showDefaultWeather);
