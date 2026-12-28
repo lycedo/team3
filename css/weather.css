@@ -1,19 +1,18 @@
 /* 날씨 패널 디자인. weather.js가 불러온다.
    다른 영역에 영향을 주지 않도록 모든 규칙을 #weather 안으로 제한한다. */
 #weather {
-  padding: 16px;
+  padding: 10px 12px;
   border: 1px solid #fed7aa;
   border-radius: 12px;
   background: #fff7ed;
   color: #44403c;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 #weather h2 {
-  margin: 0 0 4px;
+  margin: 0;
   color: #92400e;
-  font-size: 1.2rem;
-  line-height: 1.35;
+  font-size: 1rem;
   word-break: keep-all;
 }
 
@@ -22,43 +21,47 @@
 }
 
 #weather .weather-time {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 #weather .weather-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 12px 0;
+  gap: 6px;
+  margin: 6px 0;
 }
 
 #weather .weather-item {
-  padding: 10px 12px;
-  border-radius: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 6px;
+  border-radius: 6px;
   background: #fff;
 }
 
 #weather dt {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 
 #weather dd {
   margin: 0;
   color: #1c1917;
-  font-size: 1.25rem;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 
 #weather .weather-unit {
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
   font-weight: 400;
 }
 
 #weather .weather-loading,
 #weather .weather-error {
-  margin: 12px 0;
-  padding: 12px;
-  border-radius: 8px;
+  margin: 6px 0;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 0.875rem;
   background: #fff;
   word-break: keep-all;
 }
