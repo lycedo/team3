@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+.region-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+}
+
+.region-filter button {
+  padding: 8px 16px;
+  border: 1px solid #b45309;
+  border-radius: 6px;
+  background: #fff;
+  color: #92400e;
+  font: inherit;
+  cursor: pointer;
+}
+
+.region-filter button[aria-pressed="true"] {
+  background: #b45309;
+  color: #fff;
+}
+
+.map {
+  height: 80vh;
+  min-height: 400px;
+  background: #c3dfea; /* 지도를 끄는 동안 보이는 여백. map-style.js의 바다색과 같다. */
+}
+
+.spot-popup {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+}
+
+.spot-popup strong {
+  font-size: 1.15em;
+}
